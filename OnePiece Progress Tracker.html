@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🏴‍☠️ תוכנית השלמת וואן פיס</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Suez+One&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070b14;
+  --deep:#0b1220;
+  --card:#111a2c;
+  --card2:#0d1524;
+  --line:rgba(255,200,90,.14);
+  --line2:rgba(120,150,200,.12);
+  --text:#f3ecdc;
+  --muted:#8b95ab;
+  --gold:#ffc94a;
+  --gold-deep:#e8a020;
+  --blue:#5aa9ff;
+  --green:#4fe08c;
+  --purple:#b98bff;
+  --red:#ff6b81;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:"Assistant",sans-serif;
+  min-height:100dvh;
+  overflow-x:hidden;
+  position:relative;
+}
+/* ---------- atmosphere ---------- */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 500px at 50% -8%, rgba(255,190,60,.13), transparent 60%),
+    radial-gradient(700px 600px at 110% 45%, rgba(60,110,220,.12), transparent 65%),
+    radial-gradient(700px 600px at -10% 80%, rgba(150,80,255,.08), transparent 65%);
+}
+body::after{ /* grain */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.25;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.7;transform:scale(1.4)}}
+
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:28px 18px calc(46px + env(safe-area-inset-bottom))}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;margin-bottom:26px}
+.jolly{width:132px;height:132px;margin:0 auto 4px;display:block;filter:drop-shadow(0 10px 30px rgba(255,190,60,.28));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-1.5deg)}}
+.kicker{
+  font-family:"Karantina";font-weight:700;font-size:38px;line-height:.95;letter-spacing:.5px;
+  color:var(--muted);
+}
+.title{
+  font-family:"Karantina";font-weight:700;font-size:92px;line-height:.9;
+  background:linear-gradient(178deg,#fff2c9 8%,var(--gold) 42%,var(--gold-deep) 72%,#a05e10 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 rgba(0,0,0,.45)) drop-shadow(0 12px 34px rgba(255,180,40,.22));
+}
+.logo{
+  width:82%;max-width:340px;height:auto;display:block;margin:4px auto 10px;
+  filter:drop-shadow(0 10px 26px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(90,150,240,.25));
+  animation:bob 5.5s ease-in-out infinite;
+}
+.tagline{
+  margin-top:12px;color:var(--muted);font-size:15px;display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.tagline::before,.tagline::after{content:"";height:1px;width:46px;background:linear-gradient(90deg,transparent,rgba(255,200,90,.5))}
+.tagline::after{transform:scaleX(-1)}
+
+/* ---------- cards ---------- */
+.card{
+  background:linear-gradient(165deg,var(--card),var(--card2));
+  border:1px solid var(--line2);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin-bottom:16px;
+  box-shadow:0 20px 40px -18px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+}
+.card.gold{border-color:var(--line)}
+.card h2{
+  font-family:"Suez One";font-weight:400;font-size:15px;color:var(--muted);
+  letter-spacing:.4px;display:flex;align-items:center;gap:9px;margin-bottom:16px;
+}
+.card h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+/* start card */
+.start{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.start .num{
+  font-family:"Suez One";font-size:66px;line-height:1;color:var(--blue);
+  text-shadow:0 0 34px rgba(90,169,255,.4);
+}
+.start .cap{color:var(--muted);font-size:14px;margin-top:4px}
+.ship{width:118px;height:auto;opacity:.9;flex-shrink:0;animation:sail 6s ease-in-out infinite}
+@keyframes sail{50%{transform:translateY(-5px) rotate(2deg)}}
+
+/* stat grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{
+  background:rgba(6,10,20,.55);
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:16px;padding:15px 13px;text-align:center;
+  transition:transform .25s ease,border-color .25s ease;
+}
+.stat:active{transform:scale(.97)}
+.stat .ic{font-size:24px;margin-bottom:7px;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.stat .lb{color:var(--muted);font-size:12.5px;margin-bottom:5px}
+.stat .vl{font-family:"Suez One";font-size:19px;line-height:1.25}
+.stat.wide{grid-column:1/-1}
+.c-blue{color:var(--blue)} .c-green{color:var(--green)} .c-gold{color:var(--gold)} .c-purple{color:var(--purple)} .c-red{color:var(--red)}
+
+/* net progress ribbon */
+.ribbon{
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(120deg,rgba(79,224,140,.12),rgba(79,224,140,.03));
+  border:1px solid rgba(79,224,140,.25);
+}
+.ribbon .ic{font-size:30px}
+.ribbon .vl{font-family:"Suez One";font-size:24px;color:var(--green)}
+.ribbon .lb{color:var(--muted);font-size:13px}
+
+/* ---------- calculator ---------- */
+.calc-label{color:var(--muted);font-size:14px;margin-bottom:10px}
+.input-row{position:relative}
+#watched{
+  width:100%;padding:16px 18px;font-size:26px;font-family:"Suez One";
+  border-radius:16px;border:1.5px solid var(--line);
+  background:rgba(5,9,18,.7);color:var(--gold);
+  outline:none;transition:border-color .2s, box-shadow .2s;
+  text-align:center;
+}
+#watched:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,201,74,.12)}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+
+/* editable stat fields */
+.stat.editable{padding:14px 11px 13px}
+.field{margin-top:4px}
+.field input{
+  width:100%;background:rgba(5,9,18,.7);
+  border:1.5px solid var(--line);border-radius:12px;
+  color:var(--gold);font-family:"Suez One";font-size:23px;
+  text-align:center;padding:7px 4px;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,201,74,.12)}
+
+/* progress bar */
+.progress{margin-top:20px}
+.bar{
+  height:16px;border-radius:99px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.07);overflow:hidden;position:relative;
+}
+.fill{
+  height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold),#ffe9a8);
+  box-shadow:0 0 18px rgba(255,201,74,.5);
+  transition:width .7s cubic-bezier(.22,1,.36,1);
+  position:relative;
+}
+.fill::after{
+  content:"";position:absolute;inset:0;border-radius:99px;
+  background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  background-size:200% 100%;animation:shine 2.6s linear infinite;
+}
+@keyframes shine{to{background-position:-200% 0}}
+.bar-meta{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.bar-meta b{color:var(--gold);font-family:"Suez One";font-weight:400}
+
+/* results */
+.results{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:20px}
+.res{
+  background:rgba(6,10,20,.55);border:1px solid rgba(255,255,255,.05);
+  border-radius:16px;padding:16px 12px;text-align:center;
+}
+.res .vl{font-family:"Suez One";font-size:30px;line-height:1.1}
+.res .lb{color:var(--muted);font-size:12.5px;margin-top:5px}
+.finish{
+  grid-column:1/-1;
+  background:
+    radial-gradient(340px 160px at 50% -30%,rgba(255,201,74,.16),transparent 70%),
+    rgba(6,10,20,.55);
+  border:1px solid rgba(255,201,74,.3);
+  padding:20px 14px;
+}
+.finish .lb{font-size:13px}
+.finish .date{
+  font-family:"Suez One";font-size:31px;color:var(--gold);margin-top:6px;
+  text-shadow:0 0 26px rgba(255,201,74,.35);
+}
+.finish .dur{color:var(--muted);font-size:13.5px;margin-top:8px}
+.finish .dur b{color:var(--text);font-weight:600}
+
+/* footnote */
+.note{
+  display:flex;gap:10px;align-items:flex-start;
+  color:var(--muted);font-size:13.5px;line-height:1.65;
+  background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.12);
+  border-radius:16px;padding:14px 16px;margin-top:4px;
+}
+.note .st{flex-shrink:0;margin-top:2px}
+
+footer{text-align:center;color:#5b647a;font-size:12px;margin-top:26px}
+footer b{color:var(--gold);font-family:"Suez One";font-weight:400}
+
+/* load animation */
+.hero,.card,.note,footer{opacity:0;transform:translateY(16px);animation:up .7s cubic-bezier(.22,1,.36,1) forwards}
+.hero{animation-delay:.05s}
+.card:nth-of-type(1){animation-delay:.15s}
+.card:nth-of-type(2){animation-delay:.25s}
+.card:nth-of-type(3){animation-delay:.35s}
+.card:nth-of-type(4){animation-delay:.45s}
+.note{animation-delay:.55s}
+footer{animation-delay:.65s}
+@keyframes up{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero,.card,.note,footer{opacity:1;transform:none}}
+
+@media(min-width:430px){
+  .title{font-size:104px}
+}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <img class="logo" src="one-piece-logo.png" alt="One Piece">
+    <div class="kicker">תוכנית השלמת</div>
+    <div class="title">וואן פיס</div>
+    <div class="tagline">המסע אל שידור חי · מפגש אחד בכל שבועיים</div>
+  </header>
+
+  <!-- START POINT -->
+  <section class="card gold">
+    <h2><span class="dot"></span>נקודת התחלה</h2>
+    <div class="start">
+      <div>
+        <div class="num" id="startNum">1,168</div>
+        <div class="cap">פרקים ששודרו עד היום</div>
+      </div>
+      <svg class="ship" viewBox="0 0 120 100" aria-hidden="true">
+        <g fill="none" stroke="rgba(160,190,240,.55)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 70h92l-10 16H26z" fill="rgba(90,140,220,.12)"/>
+          <line x1="60" y1="70" x2="60" y2="16"/>
+          <path d="M60 18c20-4 30 6 34 16-12-4-24-2-34 4z" fill="rgba(255,201,74,.15)"/>
+          <path d="M60 22c-16-2-26 6-28 14 10-3 19-2 28 2z" fill="rgba(255,201,74,.1)"/>
+          <path d="M60 12l14 5-14 5z" fill="rgba(255,107,129,.3)"/>
+          <path d="M6 82q8 6 16 0t16 0 16 0 16 0 16 0 16 0" stroke="rgba(90,169,255,.4)"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- VIEWING DETAILS (editable) -->
+  <section class="card">
+    <h2><span class="dot"></span>פרטי הצפייה · ניתן לעריכה</h2>
+    <div class="grid">
+      <div class="stat editable">
+        <span class="ic">🗓️</span>
+        <div class="lb">מפגש כל (שבועות)</div>
+        <div class="field"><input id="freq" type="number" inputmode="decimal" min="0.5" step="0.5" value="2" aria-label="תדירות מפגש בשבועות"></div>
+      </div>
+      <div class="stat editable">
+        <span class="ic">⏰</span>
+        <div class="lb">אורך מפגש (שעות)</div>
+        <div class="field"><input id="hrs" type="number" inputmode="decimal" min="0.5" step="0.5" value="4" aria-label="אורך מפגש בשעות"></div>
+      </div>
+      <div class="stat editable">
+        <span class="ic">▶️</span>
+        <div class="lb">קצב (פרקים לשעה)</div>
+        <div class="field"><input id="pace" type="number" inputmode="decimal" min="0.5" step="0.5" value="3" aria-label="קצב צפייה פרקים לשעה"></div>
+      </div>
+      <div class="stat editable">
+        <span class="ic">📺</span>
+        <div class="lb">פרקים חדשים בשנה</div>
+        <div class="field"><input id="rel" type="number" inputmode="numeric" min="0" step="1" value="26" aria-label="פרקים חדשים בשנה"></div>
+      </div>
+      <div class="stat wide">
+        <span class="ic">🎟️</span>
+        <div class="lb">סה״כ פרקים במפגש</div>
+        <div class="vl c-blue"><span id="perMeeting">12</span> פרקים</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NET PROGRESS -->
+  <section class="card ribbon">
+    <span class="ic">📈</span>
+    <div>
+      <div class="lb">התקדמות נטו · פרקים שנצפו פחות חדשים</div>
+      <div class="vl"><span id="netVal">11</span> פרקים בכל מפגש</div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="card gold">
+    <h2><span class="dot"></span>מפת המסע שלכם</h2>
+    <div class="calc-label">כמה פרקים כבר ראיתם?</div>
+    <div class="input-row">
+      <input id="watched" type="number" inputmode="numeric" value="0" min="0" aria-label="מספר פרקים שנצפו">
+    </div>
+
+    <div class="progress">
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <div class="bar-meta">
+        <span>הושלמו <b id="pct">0%</b></span>
+        <span>היעד: <b>שידור חי</b></span>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="res">
+        <div class="vl c-green" id="remaining">1,168</div>
+        <div class="lb">פרקים שנותרו</div>
+      </div>
+      <div class="res">
+        <div class="vl c-gold" id="meetings">107</div>
+        <div class="lb">מפגשים שנותרו</div>
+      </div>
+      <div class="finish res">
+        <div class="lb">🏆 תאריך סיום משוער</div>
+        <div class="date" id="finishDate">—</div>
+        <div class="dur" id="years"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTE -->
+  <p class="note">
+    <span class="st">✦</span>
+    <span>בפועל ייתכן שזה ייקח מעט פחות — הפרקים החדשים יוצאים בעונות ולא באופן אחיד לאורך השנה, כך שבתקופות הפגרה תסגרו את הפער מהר יותר.</span>
+  </p>
+
+  <footer>⚓ הרפתקה של <b>כ־4 שנים</b> מתחילה בפרק אחד</footer>
+</div>
+
+<script>
+const START = 1168;                 // episodes aired today (the backlog ceiling)
+const $ = id => document.getElementById(id);
+const heb = n => n.toLocaleString('he-IL');
+const num = n => Number.isInteger(n) ? heb(n) : heb(Math.round(n*10)/10);
+
+const DEFAULTS = { ep:0, f:2, h:4, p:3, r:26 };
+const FIELDS = [
+  {id:'watched', key:'ep', min:0,   max:START},
+  {id:'freq',    key:'f',  min:0.5},
+  {id:'hrs',     key:'h',  min:0.5},
+  {id:'pace',    key:'p',  min:0.5},
+  {id:'rel',     key:'r',  min:0},
+];
+
+/* --- hydrate inputs from the URL --- */
+const params = new URLSearchParams(location.search);
+FIELDS.forEach(f=>{
+  let v = parseFloat(params.get(f.key));
+  if(!Number.isFinite(v)) v = DEFAULTS[f.key];
+  if(f.min!=null && v<f.min) v = f.min;
+  if(f.max!=null && v>f.max) v = f.max;
+  $(f.id).value = v;
+});
+
+const read = f => {
+  let v = parseFloat($(f.id).value);
+  if(!Number.isFinite(v)) v = DEFAULTS[f.key];
+  if(f.min!=null && v<f.min) v = f.min;
+  if(f.max!=null && v>f.max) v = f.max;
+  return v;
+};
+
+function syncUrl(vals){
+  const url = new URL(location.href);
+  FIELDS.forEach(f=>{
+    if(vals[f.key] !== DEFAULTS[f.key]) url.searchParams.set(f.key, vals[f.key]);
+    else url.searchParams.delete(f.key);
+  });
+  history.replaceState(null, '', url);
+}
+
+function calc(){
+  const ep   = read(FIELDS[0]);
+  const freq = read(FIELDS[1]);   // weeks between meetings
+  const hrs  = read(FIELDS[2]);   // hours per meeting
+  const pace = read(FIELDS[3]);   // episodes per hour
+  const rel  = read(FIELDS[4]);   // new episodes per year
+
+  const perMeeting = hrs * pace;              // watched each meeting
+  const newPer     = rel * (freq / 52);       // new episodes accrued between meetings
+  const net        = perMeeting - newPer;     // ground gained per meeting
+  const backlog    = Math.max(0, START - ep);
+  const pct        = Math.min(100, (ep / START) * 100);
+
+  $('perMeeting').textContent = num(perMeeting);
+  $('netVal').textContent     = num(Math.max(0, net));
+  $('remaining').textContent  = heb(backlog);
+  $('fill').style.width       = pct + '%';
+  $('pct').textContent        = pct.toFixed(pct > 0 && pct < 1 ? 1 : 0) + '%';
+
+  if(backlog === 0){
+    $('meetings').textContent   = '0';
+    $('finishDate').textContent = 'הגעתם! 🎉';
+    $('years').textContent      = 'ברוכים הבאים לשידור החי';
+  } else if(net <= 0){
+    $('meetings').textContent   = '∞';
+    $('finishDate').textContent = 'לא תשלימו כך 😅';
+    $('years').textContent      = 'הפרקים החדשים יוצאים מהר מקצב הצפייה — הגבירו קצב, אורך או תדירות';
+  } else {
+    const meet  = Math.ceil(backlog / net);
+    const days  = meet * freq * 7;
+    const d = new Date();
+    d.setDate(d.getDate() + Math.round(days));
+    const weeks = meet * freq;
+
+    $('meetings').textContent   = heb(meet);
+    $('finishDate').textContent = d.toLocaleDateString('he-IL', {day:'numeric', month:'long', year:'numeric'});
+    $('years').textContent      = `≈ ${num(weeks)} שבועות · ${(weeks/52).toFixed(1)} שנים של הרפתקה`;
+  }
+
+  syncUrl({ ep, f:freq, h:hrs, p:pace, r:rel });
+}
+
+FIELDS.forEach(f => $(f.id).addEventListener('input', calc));
+calc();
+
+/* twinkling stars */
+const stars = $('stars');
+for(let i=0;i<26;i++){
+  const s = document.createElement('i');
+  s.style.top    = Math.random()*100+'%';
+  s.style.left   = Math.random()*100+'%';
+  s.style.animationDelay = (Math.random()*4)+'s';
+  stars.appendChild(s);
+}
+</script>
+</body>
+</html>
